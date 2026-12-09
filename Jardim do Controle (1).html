@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jardim do Controle</title>
+<style>
+:root{
+  --cream:#F6EBD9; --card:#FBF4E6; --ink:#3B3226; --muted:#7A6B58;
+  --terra:#C2603F; --terra-soft:#EBC9B8; --olive:#6B7A3A; --olive-soft:#D5DABA; --line:#E3D3B8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --cream:#2A2118; --card:#352A1F; --ink:#F3E7D2; --muted:#BDAA8E;
+    --terra:#E0825F; --terra-soft:#5A3426; --olive:#A3B261; --olive-soft:#3F4524; --line:#4B3C2C;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;position:relative;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px;position:relative;z-index:1}
+header{text-align:center;padding:18px 0 8px;position:relative}
+.crown{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:10px}
+.crown svg{height:auto;aspect-ratio:1;flex:none}
+h1{font-size:2rem;margin:6px 0 4px;color:var(--terra);font-weight:normal;letter-spacing:.02em}
+.sub{color:var(--muted);font-style:italic;max-width:520px;margin:0 auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:20px}
+h2{font-size:1.15rem;margin:0 0 4px;color:var(--olive);font-weight:normal}
+p.hint{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:180px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:inherit}
+input[type=text]:focus{outline:2px solid var(--olive);outline-offset:1px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid transparent;padding:8px 15px;transition:transform .15s,opacity .2s}
+button:active{transform:scale(.96)}
+.primary{background:var(--olive);color:#fff}
+.chip{background:transparent;border:1px dashed var(--olive);color:var(--olive);font-size:.85rem;padding:5px 11px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.item{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.item .t{margin:0 0 8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.b-in{background:var(--olive-soft);color:var(--olive);border-color:var(--olive)}
+.b-out{background:var(--terra-soft);color:var(--terra);border-color:var(--terra)}
+.b-ghost{background:transparent;color:var(--muted);border-color:var(--line);font-size:.82rem;padding:4px 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:20px}
+.col{border-radius:18px;padding:16px;border:2px solid}
+.col.in{background:var(--olive-soft);border-color:var(--olive)}
+.col.out{background:var(--terra-soft);border-color:var(--terra)}
+.col h2{display:flex;align-items:center;gap:8px}
+.col.out h2{color:var(--terra)}
+.col .item{background:var(--card)}
+.col input[type=text]{width:100%;margin-top:4px;font-size:.92rem}
+.empty{color:var(--muted);font-style:italic;font-size:.9rem;margin:8px 0 0}
+.released{opacity:.55;text-decoration:line-through;position:relative}
+.released .t::after{content:" 🌸";text-decoration:none;display:inline-block}
+.reflect{text-align:center}
+.reflect p{max-width:560px;margin:8px auto}
+.quote{font-style:italic;color:var(--terra);border-left:3px solid var(--terra);padding-left:12px;margin:14px auto;max-width:520px;text-align:left}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.petal{position:absolute;top:-20px;width:14px;height:10px;border-radius:70% 0 70% 0;background:var(--terra);opacity:.8;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg);opacity:0}}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}
+.garland{display:flex;justify-content:center;gap:6px;margin-top:22px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.petal,.item{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flower" viewBox="-50 -50 100 100">
+    <g fill="currentColor">
+      <ellipse cx="0" cy="-26" rx="13" ry="22"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-26" rx="13" ry="22" transform="rotate(315)"/>
+    </g>
+    <circle r="12" fill="var(--cream)"/><circle r="6" fill="var(--terra)" opacity=".7"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 40 80"><path d="M20 78C2 56 2 22 20 2c18 20 18 54 0 76z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="crown" aria-hidden="true">
+      <svg width="30" style="color:var(--olive)"><use href="#flower"/></svg>
+      <svg width="46" style="color:var(--terra)"><use href="#flower"/></svg>
+      <svg width="60" style="color:var(--olive)"><use href="#flower"/></svg>
+      <svg width="46" style="color:var(--terra)"><use href="#flower"/></svg>
+      <svg width="30" style="color:var(--olive)"><use href="#flower"/></svg>
+    </div>
+    <h1>Jardim do Controle</h1>
+    <p class="sub">Uma prática inspirada em Epicteto: separar o que cabe no teu jardim do que cresce fora dele.</p>
+  </header>
+
+  <section id="s1">
+    <h2>1 · O que te preocupa?</h2>
+    <p class="hint">Escreve, uma a uma, as partes da situação (pensamentos, medos, pessoas, resultados). Não precisas de as ordenar ainda.</p>
+    <div class="row">
+      <input type="text" id="inp" maxlength="120" placeholder="Ex.: O que o meu chefe vai pensar…">
+      <button class="primary" id="add">Adicionar</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section id="s2" hidden>
+    <h2>2 · Pergunta a cada uma</h2>
+    <p class="hint">“Isto depende inteiramente de mim — dos meus juízos, escolhas e ações — ou não?”</p>
+    <div id="unsorted"></div>
+  </section>
+
+  <div class="cols" id="cols" hidden>
+    <div class="col in">
+      <h2><svg width="26" height="26" style="color:var(--olive)"><use href="#flower"/></svg>Depende de mim</h2>
+      <p class="hint">As tuas opiniões, intenções, desejos e reações. Escolhe um passo pequeno.</p>
+      <div id="in"></div>
+    </div>
+    <div class="col out">
+      <h2><svg width="26" height="26" style="color:var(--terra)"><use href="#flower"/></svg>Não depende de mim</h2>
+      <p class="hint">Corpo, reputação, outras pessoas, o passado, os resultados. Cuida, mas solta o fio.</p>
+      <div id="out"></div>
+    </div>
+  </div>
+
+  <section id="s4" class="reflect" hidden>
+    <svg width="54" style="color:var(--terra)"><use href="#flower"/></svg>
+    <h2 style="font-size:1.3rem">Olha para o teu jardim</h2>
+    <p id="msg"></p>
+    <div class="quote">“Há coisas que dependem de nós e outras que não dependem de nós.” <br><small>— Epicteto, Manual, §1</small></div>
+    <button class="primary" id="reset">Plantar uma nova preocupação</button>
+  </section>
+
+  <div class="garland" aria-hidden="true">
+    <svg width="34" style="color:var(--olive)"><use href="#flower"/></svg>
+    <svg width="26" style="color:var(--terra)"><use href="#flower"/></svg>
+    <svg width="34" style="color:var(--olive)"><use href="#flower"/></svg>
+    <svg width="26" style="color:var(--terra)"><use href="#flower"/></svg>
+    <svg width="34" style="color:var(--olive)"><use href="#flower"/></svg>
+  </div>
+  <footer>Ferramenta de reflexão, não substitui apoio psicológico profissional.</footer>
+</div>
+
+<script>
+let items=[], nid=1;
+const $=id=>document.getElementById(id);
+const sugg=["A opinião dos outros","O resultado final","O meu esforço","A minha reação","O que já aconteceu","A forma como me preparo"];
+
+$('chips').innerHTML='<span class="hint" style="margin:0;width:100%;font-size:.85rem">Ideias para começar:</span>';
+sugg.forEach(s=>{const b=document.createElement('button');b.className='chip';b.textContent=s;b.onclick=()=>addItem(s);$('chips').appendChild(b)});
+
+function addItem(t){
+  t=(t||'').trim(); if(!t) return;
+  items.push({id:nid++,text:t,zone:'u',step:'',released:false});
+  render();
+}
+$('add').onclick=()=>{addItem($('inp').value);$('inp').value='';$('inp').focus()};
+$('inp').addEventListener('keydown',e=>{if(e.key==='Enter'){$('add').click()}});
+
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function btn(label,cls,fn){const b=mk('button',cls,label);b.onclick=fn;return b}
+function setZone(it,z){it.zone=z;it.released=false;render()}
+
+function render(){
+  const u=items.filter(i=>i.zone==='u'), a=items.filter(i=>i.zone==='in'), o=items.filter(i=>i.zone==='out');
+  $('s2').hidden=!items.length;
+  $('cols').hidden=!(a.length||o.length);
+  const U=$('unsorted');U.innerHTML='';
+  if(!u.length&&items.length)U.appendChild(mk('p','empty','Tudo classificado. Continua a adicionar se quiseres.'));
+  u.forEach(it=>{
+    const d=mk('div','item');d.appendChild(mk('p','t',it.text));
+    const r=mk('div','btns');
+    r.appendChild(btn('🌿 Depende de mim','b-in',()=>setZone(it,'in')));
+    r.appendChild(btn('🌷 Não depende de mim','b-out',()=>setZone(it,'out')));
+    d.appendChild(r);U.appendChild(d);
+  });
+  const A=$('in');A.innerHTML='';
+  if(!a.length)A.appendChild(mk('p','empty','Nada ainda.'));
+  a.forEach(it=>{
+    const d=mk('div','item');d.appendChild(mk('p','t',it.text));
+    const i=mk('input');i.type='text';i.maxLength=140;i.placeholder='Um pequeno passo que posso dar…';i.value=it.step;
+    i.oninput=()=>{it.step=i.value;check()};
+    d.appendChild(i);
+    const r=mk('div','btns');r.style.marginTop='8px';
+    r.appendChild(btn('mover ↔','b-ghost',()=>setZone(it,'out')));
+    d.appendChild(r);A.appendChild(d);
+  });
+  const O=$('out');O.innerHTML='';
+  if(!o.length)O.appendChild(mk('p','empty','Nada ainda.'));
+  o.forEach(it=>{
+    const d=mk('div','item'+(it.released?' released':''));d.appendChild(mk('p','t',it.text));
+    const r=mk('div','btns');
+    if(!it.released)r.appendChild(btn('Soltar 🌸','b-out',()=>{it.released=true;petals();render()}));
+    else r.appendChild(mk('small','', 'Solto. Fica a escolha de como responder.'));
+    r.appendChild(btn('mover ↔','b-ghost',()=>setZone(it,'in')));
+    d.appendChild(r);O.appendChild(d);
+  });
+  check();
+}
+
+function check(){
+  const done=items.length>0&&items.every(i=>i.zone!=='u')&&
+    items.filter(i=>i.zone==='out').every(i=>i.released)&&
+    items.filter(i=>i.zone==='in').every(i=>i.step.trim());
+  $('s4').hidden=!done;
+  if(done){
+    const a=items.filter(i=>i.zone==='in').length,o=items.filter(i=>i.zone==='out').length;
+    let m='Reconheceste '+a+' '+(a===1?'coisa que podes cultivar':'coisas que podes cultivar')+' e soltaste '+o+'. ';
+    m+=a?'Agora a tua energia tem um destino claro: os passos que escreveste.':'Hoje o gesto foi soltar. Pergunta-te depois que atitude te cabe perante o que não controlas.';
+    $('msg').textContent=m;
+  }
+}
+
+function petals(){
+  const P=$('petals');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let k=0;k<14;k++){
+    const p=mk('div','petal');
+    p.style.left=Math.random()*100+'%';
+    p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    p.style.animationDelay=(Math.random()*.8)+'s';
+    p.style.background=Math.random()>.5?'var(--terra)':'var(--olive)';
+    P.appendChild(p);setTimeout(()=>p.remove(),4500);
+  }
+}
+
+$('reset').onclick=()=>{items=[];render();window.scrollTo({top:0,behavior:'smooth'})};
+render();
+</script>
+</body>
+</html>
